@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f5f3">
+    <link rel="icon" href="data:,">
+    <title>Imagos — send your photos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="phone.js" defer></script>
+  </head>
+  <body class="phone-page">
+    <main class="app-shell phone-shell">
+      <header class="topbar"><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true"></span>imagos</a><div class="local-indicator"><span></span> This Wi-Fi only</div></header>
+      <section class="intro phone-intro">
+        <p class="eyebrow">YOUR IPHONE → YOUR PC</p>
+        <h1>A few good<br><span>moments.</span></h1>
+        <p class="intro-copy">Choose the photos you want to send to your computer.</p>
+      </section>
+
+      <section class="transfer-card phone-card">
+        <label class="pin-label" for="pin-input">PRIVATE PAIRING CODE</label>
+        <div class="pin-row">
+          <input id="pin-input" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" aria-label="6-digit pairing code">
+          <button id="connect-button" class="primary-button" type="button">Connect</button>
+        </div>
+        <p id="connection-status" class="form-hint" aria-live="polite">Enter the code shown on your computer.</p>
+      </section>
+
+      <section id="picker-section" class="transfer-card phone-card" hidden>
+        <label class="drop-area phone-picker" for="photo-input">
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="drop-title">Choose from Photo Library</span>
+          <span class="drop-hint">Pick the photos you want to send</span>
+          <input id="photo-input" type="file" accept="image/*,.heic,.heif" multiple>
+        </label>
+        <div id="photo-section" class="phone-selection" hidden>
+          <div class="photo-toolbar">
+            <div><p class="eyebrow">YOUR SELECTION</p><h2><span id="photo-count">0</span> photos</h2></div>
+            <button id="select-all" class="text-button" type="button">Select all</button>
+          </div>
+          <div id="photo-grid" class="photo-grid"></div>
+          <div class="phone-transfer">
+            <div class="selection-bar"><span id="selection-count">0 selected</span><span id="total-size">0 MB</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+            <div id="progress-message" class="phone-progress-message" aria-live="polite"></div>
+            <button id="send-button" class="primary-button transfer-button" type="button" disabled>Send selected photos <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+      <footer><span>Your originals stay right here.</span><span>Sent directly over your Wi-Fi.</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

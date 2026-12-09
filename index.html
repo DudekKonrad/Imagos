@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5f3">
+    <link rel="icon" href="data:,">
+    <title>Imagos — iPhone to PC</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Imagos home"><span class="brand-mark" aria-hidden="true"></span>imagos</a>
+        <div class="local-indicator"><span></span> Private &amp; local</div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">IPHONE → WINDOWS PC</p>
+        <h1>Your photos.<br><span>Your choice.</span></h1>
+        <p class="intro-copy">Send the moments you choose, straight from your iPhone to this computer. Nothing goes to the internet.</p>
+      </section>
+
+      <section class="transfer-card">
+        <div class="step-heading">
+          <div class="step-number">01</div>
+          <div><h2>Connect your iPhone</h2><p>Keep both devices on the same Wi-Fi network. Open this private address in Safari on your iPhone.</p></div>
+        </div>
+        <div class="connection-box">
+          <div class="connection-label">OPEN ON YOUR IPHONE</div>
+          <div id="phone-addresses" class="phone-addresses" aria-live="polite">Finding your Wi-Fi address…</div>
+          <div class="connection-note">If there is more than one address, try the one for your current Wi-Fi network.</div>
+        </div>
+        <div class="pairing-row">
+          <div><span class="connection-label">YOUR PRIVATE PAIRING CODE</span><p>Enter this code on your iPhone to authorize the transfer.</p></div>
+          <strong id="pairing-code" class="pairing-code">••••••</strong>
+        </div>
+      </section>
+
+      <section class="transfer-card destination-card">
+        <div class="step-heading">
+          <div class="step-number">02</div>
+          <div><h2>Choose where to save</h2><p>Choose a folder on this PC. Existing photos are never overwritten.</p></div>
+        </div>
+        <form id="destination-form" class="destination-form">
+          <label for="destination-input">Folder on this PC</label>
+          <div class="destination-input-row">
+            <input id="destination-input" name="destination" type="text" spellcheck="false" autocomplete="off" required>
+            <button class="primary-button" type="submit">Save folder</button>
+          </div>
+          <p id="destination-status" class="form-hint" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="transfer-card received-card">
+        <div class="received-heading">
+          <div><p class="eyebrow">LIVE TRANSFER</p><h2>Arriving on this PC</h2></div>
+          <span id="received-total" class="count-pill">0 photos</span>
+        </div>
+        <div id="transfer-status" class="empty-state">Photos you send from your iPhone will appear here.</div>
+        <div id="received-list" class="received-list"></div>
+      </section>
+
+      <aside class="privacy-note"><strong>Private by design.</strong> Imagos runs on this PC and sends photos only over your local Wi-Fi. The pairing code is required. Stop the app when you’re done.</aside>
+      <footer><span>Imagos — made for moments worth keeping.</span><span>No uploads. No accounts. Just your devices.</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
